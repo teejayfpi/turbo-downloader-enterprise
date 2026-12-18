@@ -222,6 +222,10 @@ class TurboState extends ChangeNotifier {
   /// Watch the clipboard for copied links and offer them in the Add tab.
   bool clipboardMonitor = false;
 
+  /// Whether the partner card is shown in the download queue. Defaults on and
+  /// is dismissible, so the advert is never something a user cannot remove.
+  bool showPartnerCard = true;
+
   // ------------------------------------------------------------------- status
 
   bool loading = true;
@@ -461,6 +465,7 @@ class TurboState extends ChangeNotifier {
     notifyStyle =
         _notifyStyleFrom(_string(prefs, SettingsStore.kNotifyComplete));
     clipboardMonitor = _bool(prefs, SettingsStore.kClipboardMonitor, false);
+    showPartnerCard = _bool(prefs, SettingsStore.kShowPartnerCard, true);
 
     _applySpeedMode();
     local.setOffPeakSchedule(
@@ -725,6 +730,12 @@ class TurboState extends ChangeNotifier {
   Future<void> setClipboardMonitor(bool value) async {
     clipboardMonitor = value;
     await settings.setBool(SettingsStore.kClipboardMonitor, value);
+    _safeNotify();
+  }
+
+  Future<void> setShowPartnerCard(bool value) async {
+    showPartnerCard = value;
+    await settings.setBool(SettingsStore.kShowPartnerCard, value);
     _safeNotify();
   }
 

@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 
 import '../contact.dart';
+import '../coopvest.dart';
 import '../credits.dart';
 import '../format.dart';
 import '../l10n/strings.dart';
@@ -665,6 +666,25 @@ class _PrivacySection extends StatelessWidget {
           outline: true,
           onPressed: () => Navigator.of(context).push(
             MaterialPageRoute<void>(builder: (_) => const CredentialsScreen()),
+          ),
+        ),
+        const SizedBox(height: 4),
+        SwitchListTile(
+          contentPadding: EdgeInsets.zero,
+          value: state.showPartnerCard,
+          onChanged: state.setShowPartnerCard,
+          title: Text('Show ${Coopvest.name} card',
+              style: TextStyle(
+                  fontFamily: TurboFonts.body,
+                  color: p.textPrimary,
+                  fontSize: 13)),
+          subtitle: Text(
+            'A sponsored card above the download queue. Hiding it keeps it '
+            'hidden; turn this back on to bring it back.',
+            style: TextStyle(
+                fontFamily: TurboFonts.body,
+                color: p.textMuted,
+                fontSize: 10.5),
           ),
         ),
       ],

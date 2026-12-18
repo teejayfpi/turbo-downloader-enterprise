@@ -9,6 +9,7 @@ import '../media_url.dart';
 import '../state.dart';
 import '../theme.dart';
 import '../widgets.dart';
+import '../widgets/partner_card.dart';
 
 class DownloadsScreen extends StatefulWidget {
   const DownloadsScreen({super.key});
@@ -94,6 +95,7 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
                 ),
               ),
             ),
+          const SliverToBoxAdapter(child: PartnerCard()),
           SliverToBoxAdapter(
             child: _Toolbar(
               hasCompleted: all.any((t) => t.isCompleted),
