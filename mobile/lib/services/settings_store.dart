@@ -31,6 +31,7 @@ class SettingsStore {
   static const kUpdateChannel = 'turbo.updateChannel';
   static const kCheckUpdates = 'turbo.checkUpdates';
   static const kClipboardMonitor = 'turbo.clipboardMonitor';
+  static const kShowPartnerCard = 'turbo.showPartnerCard';
 
   /// A secret's storage key, namespaced so the secure index stays readable.
   static String secretKey(String name) => 'turbo.secret.$name';

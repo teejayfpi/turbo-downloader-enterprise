@@ -54,6 +54,7 @@ flutter:
   assets:
     - assets/icon/icon-512.png
     - assets/icon/icon-maskable-512.png
+    - assets/img/coopvest-logo.png
 
   fonts:
     - family: Sora
