@@ -17,7 +17,17 @@ class Coopvest {
   /// Opens the marketing site. Kept as the canonical destination: the site
   /// itself routes to member login and onboarding, so the card does not need
   /// to decide which of those the reader wants.
-  static Uri get uri => Uri.parse('https://coopvest-website.vercel.app/');
+  ///
+  /// The utm_* parameters exist so the visit is attributable once the site has
+  /// analytics: without them, a tap from the app is indistinguishable from any
+  /// other visitor. They cost nothing, send no user data, and survive the
+  /// external-browser handoff, where a referrer would not.
+  static Uri get uri => Uri.parse(
+        'https://coopvest-website.vercel.app/'
+        '?utm_source=turbo-downloader'
+        '&utm_medium=in_app_card'
+        '&utm_campaign=coopvest_partner_card',
+      );
 
   /// Shown in the settings row so the destination is legible before tapping.
   static const displayUrl = 'coopvest-website.vercel.app';
