@@ -88,6 +88,10 @@ void main() {
       // Guards against a copy-paste pointing the advert somewhere else.
       expect(Coopvest.uri.host, 'coopvest-website.vercel.app');
       expect(Coopvest.uri.scheme, 'https');
+      // Attribution only works if these survive: a bare URL would make an
+      // in-app tap look like an organic visit on the site's analytics.
+      expect(Coopvest.uri.queryParameters['utm_source'], 'turbo-downloader');
+      expect(Coopvest.uri.queryParameters['utm_medium'], 'in_app_card');
       expect(Coopvest.name, 'Coopvest Africa');
     });
   });
